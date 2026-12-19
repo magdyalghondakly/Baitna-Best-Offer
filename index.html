@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>باحث الأسعار والعروض</title>
+<meta name="description" content="أرخص الأسعار والعروض من فيديوهات المحلات في الإمارات">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3a1630">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="الأسعار">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141012);--ink:light-dark(#1d1418,#f4eef0);--mute:light-dark(#6d6066,#b3a6ac);--line:light-dark(#ece4e7,#2e2529);--card:light-dark(#faf6f7,#1d171a);--red:#e2342a;--plum:light-dark(#3a1630,#2a0f22);--gold:#ffc83d;--ok:light-dark(#1d7a46,#5fd08f);--warn:light-dark(#a35a00,#ffb54d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--plum);color:#fff;padding:18px 16px 76px}
+header .in,main,footer{max-width:760px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:clamp(32px,8vw,46px);line-height:1.05;margin:6px 0;font-weight:800}
+header p{margin:0;color:#e9d9e2;max-width:34em}
+.lang{background:rgb(255 255 255/.14);color:#fff;border:1px solid rgb(255 255 255/.3);min-height:40px}
+#net{display:none;margin-top:10px;background:var(--gold);color:#1d1418;border-radius:10px;padding:8px 12px;font-size:14px}
+main{padding:0 16px 40px}
+form{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:-56px;box-shadow:0 10px 30px rgb(0 0 0/.12);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:grid;gap:4px;font-size:14px;font-weight:500;color:var(--mute)}
+.w{grid-column:1/-1}
+input,select{font:16px Rubik,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px;height:46px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button{font:500 16px Rubik,system-ui,sans-serif;border:0;border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer;color:var(--ink);background:var(--card)}
+.go{grid-column:1/-1;background:var(--red);color:#fff;font-weight:700;font-size:17px;min-height:48px}
+.chk{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:400}
+.chk input{width:22px;height:22px}
+.favs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.favs b{font-size:14px;color:var(--mute);font-weight:500}
+.chip{min-height:38px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:14px}
+.chip.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+#sum{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin:22px 0 10px}
+#sum h2{font-size:22px;margin:0;line-height:1.2}
+#sum small{color:var(--mute)}
+.grp{border-top:1px solid var(--line);padding:16px 0}
+.grp h3{margin:0 0 2px;font-size:19px}
+.meta{color:var(--mute);font-size:14px;margin-bottom:6px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:6px 12px;align-items:start;background:var(--card);border-radius:14px;padding:12px;margin-top:8px}
+.rk{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;background:var(--line)}
+.r1 .rk{background:var(--red);color:#fff}
+.st{font-weight:700;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.star{min-height:32px;padding:0 8px;font-size:18px;line-height:1;background:transparent;color:var(--mute)}
+.star.on{color:#e2a400}
+.sub{font-size:14px;color:var(--mute)}
+.desc{font-size:14px}
+.pr{text-align:end}
+.pr b{display:block;font-size:22px;line-height:1.1}
+.ups{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:6px}
+.up{font-size:13px;padding:3px 9px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+.up.main{border-color:var(--red);color:var(--red);font-weight:700}
+.val{grid-column:2/-1;font-size:13px}
+.val.ok{color:var(--ok)}.val.soon{color:var(--warn)}.val.old{color:var(--mute);text-decoration:line-through}
+.lk{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lk a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--plum);color:#fff;text-decoration:none;font-weight:500;font-size:15px}
+.lk a.alt{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.tag{font-size:13px;padding:3px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+#empty{background:var(--card);border-radius:16px;padding:18px;display:none}
+#empty p{margin:0 0 12px}
+#msg{font-size:14px;color:var(--mute);margin-top:8px}
+footer{padding:0 16px 32px;color:var(--mute);font-size:13px}
+@media(max-width:420px){form{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:36px minmax(0,1fr) auto}.rk{width:36px;height:36px;font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<div class="top"><span></span><button class="lang" id="lang" type="button">English</button></div>
+<h1 data-t="title">باحث الأسعار والعروض</h1>
+<p data-t="intro">أرخص الأسعار للوحدة من فيديوهات عروض السوبر ماركت على تيك توك وإنستغرام وفيسبوك وسناب شات.</p>
+<div id="net"></div>
+</div></header>
+<main>
+<form id="f">
+<label><span data-t="date">التاريخ</span><input type="date" id="date" required></label>
+<label><span data-t="country">الدولة</span><select id="country"></select></label>
+<label class="w"><span data-t="city">المدينة أو الإمارة</span><select id="city"></select></label>
+<label><span data-t="sector">نوع المحل</span><select id="sector"></select></label>
+<label><span data-t="kind">نوع السعر</span><select id="kind"></select></label>
+<label><span data-t="cat">نوع المنتج</span><select id="cat"></select></label>
+<label><span data-t="sub">النوع الفرعي</span><select id="sub"></select></label>
+<label class="w"><span data-t="q">اسم المنتج (اختياري)</span><input id="q" list="qs" autocomplete="off"></label>
+<datalist id="qs"></datalist>
+<label class="w"><span data-t="store">اسم الصفحة أو المحل (اختياري)</span><input id="store" list="stores" autocomplete="off"></label>
+<datalist id="stores"></datalist>
+<label><span data-t="per">المقارنة حسب</span><select id="per"></select></label>
+<label><span data-t="top">عدد أرخص الأسعار</span><select id="top"><option>1</option><option selected>2</option><option>3</option><option>5</option><option>10</option></select></label>
+<label class="chk w"><input type="checkbox" id="favOnly"><span data-t="favOnly">المتاجر المفضلة فقط</span></label>
+<label class="chk w"><input type="checkbox" id="showOld"><span data-t="showOld">إظهار العروض المنتهية أيضاً</span></label>
+<div class="favs" id="favP"></div>
+<button class="go" type="submit" data-t="find">ابحث عن الأرخص</button>
+</form>
+<div id="sum"><h2 id="title"></h2><small id="upd"></small></div>
+<div id="list"></div>
+<div id="empty">
+<p id="emptyTxt"></p>
+<button id="req" type="button" data-t="refresh">تحديث البيانات</button>
+<div id="msg"></div>
+</div>
+</main>
+<footer data-t="foot">تُقرأ الأسعار من الفيديوهات آلياً وقد تكون خاطئة أو منتهية: تأكد من الفيديو والمتجر قبل الذهاب. سعر الوحدة = السعر ÷ الكمية. آخر نتائج تم تحميلها تبقى محفوظة على هذا الجهاز وتظهر بدون إنترنت.</footer>
+<script>
+{
+const T={ar:{refresh:"تحديث البيانات",refOk:"تم تحديث البيانات",refErr:"تعذّر التحديث، تُعرض آخر بيانات محفوظة",title:"باحث الأسعار والعروض",intro:"أرخص الأسعار من فيديوهات المحلات على تيك توك وإنستغرام وفيسبوك وسناب شات: سوبر ماركت، مطاعم، ذهب ومجوهرات، موبايلات، إلكترونيات، أجهزة كهربائية، ملابس، جملة، لوازم المنزل والدراسة.",sector:"نوع المحل",allSec:"كل أنواع المحلات",kind:"نوع السعر",kAll:"العروض والأسعار العادية",kOffer:"العروض فقط",kReg:"الأسعار العادية فقط",gram:"الجرام",regTag:"سعر عادي",offTag:"عرض",seenOn:"سعر مسجل بتاريخ",regOld:"قديم: تأكد من السعر الحالي",date:"التاريخ",country:"الدولة",city:"المدينة أو الإمارة",cat:"نوع المنتج",sub:"النوع الفرعي",q:"اسم المنتج (اختياري)",store:"اسم الصفحة أو المحل (اختياري)",per:"المقارنة حسب",top:"عدد أرخص الأسعار",favOnly:"المتاجر المفضلة فقط",showOld:"إظهار العروض المنتهية أيضاً",find:"ابحث عن الأرخص",req:"اطلب بحثاً جديداً",foot:"تُقرأ الأسعار من الفيديوهات آلياً وقد تكون خاطئة أو منتهية: تأكد من الفيديو والمتجر قبل الذهاب. سعر الوحدة = السعر ÷ الكمية. آخر نتائج تم تحميلها تبقى محفوظة على هذا الجهاز وتظهر بدون إنترنت.",allT:"كل الأنواع",allS:"كل الأنواع الفرعية",auto:"تلقائي",kg:"الكيلو",L:"اللتر",piece:"العدد (الحبة)",box:"الصندوق / العبوة",perU:"لكل",found:n=>`${n} منتج`,none:"لا نتائج",inC:"في",seen:n=>`${n} عرض`,until:"صالح حتى",post:"نُشر",assumed:"(متوقع: 7 أيام من النشر)",exp:"منتهي",today:"ينتهي اليوم",days:n=>`باقٍ ${n} يوم`,watch:"شاهد على",map:"الخريطة",call:"اتصال",site:"الموقع الإلكتروني",page:"صفحة المتجر",origin:"المنشأ",favP:"منتجات مفضلة:",addFav:"+ حفظ هذا المنتج",emptyNo:"لا توجد عروض مطابقة بعد.",emptyAll:"لم يتم جمع عروض بعد.",reqOk:"تم حفظ الطلب. سيجمع Claude العروض لهذا البحث وتظهر هنا.",reqSign:"الطلب يحتاج تسجيل الدخول إلى Claude.",reqErr:"تعذر حفظ الطلب: ",off:d=>`أنت بدون إنترنت: تعرض النتائج المحفوظة من ${d}.`,noDb:d=>`تعذر الاتصال: تعرض النتائج المحفوظة من ${d}.`,load:"جارٍ تحميل العروض…",slow:"التحميل يستغرق وقتاً",upd:"آخر تحديث",fav:"مفضلة",unfav:"إزالة من المفضلة",pk:"عبوة",pcs:"حبة",lang:"English"},
+en:{refresh:"Refresh data",refOk:"Data updated",refErr:"Could not refresh; showing the last saved data",title:"Price & offer finder",intro:"The cheapest prices from shop videos on TikTok, Instagram, Facebook and Snapchat: supermarkets, restaurants, gold and jewellery, mobiles, electronics, home appliances, clothing, wholesale, home and school supplies.",sector:"Shop type",allSec:"All shop types",kind:"Price type",kAll:"Offers and regular prices",kOffer:"Offers only",kReg:"Regular prices only",gram:"Gram",regTag:"Regular price",offTag:"Offer",seenOn:"Price seen on",regOld:"Old: check the current price",date:"Date",country:"Country",city:"City or emirate",cat:"Product type",sub:"Subtype",q:"Product name (optional)",store:"Page or shop name (optional)",per:"Compare by",top:"How many cheapest",favOnly:"Favourite stores only",showOld:"Also show expired offers",find:"Find cheapest",req:"Request a fresh search",foot:"Prices are read from the videos automatically and can be wrong or expired: check the video and the store before you go. Unit price = price ÷ quantity. The last results loaded stay saved on this device and open without internet.",allT:"All types",allS:"All subtypes",auto:"Automatic",kg:"Kilo",L:"Litre",piece:"Count (piece)",box:"Box / pack",perU:"per",found:n=>`${n} product${n>1?"s":""}`,none:"Nothing found",inC:"in",seen:n=>`${n} offer${n>1?"s":""}`,until:"Valid until",post:"Posted",assumed:"(assumed 7 days from posting)",exp:"Expired",today:"Ends today",days:n=>`${n} day${n>1?"s":""} left`,watch:"Watch on",map:"Map",call:"Call",site:"Website",page:"Store page",origin:"Origin",favP:"Favourite products:",addFav:"+ Save this product",emptyNo:"No collected offers match this search yet.",emptyAll:"No offers have been collected yet.",reqOk:"Request saved. Claude will collect offers for this search and they will appear here.",reqSign:"Requests need you to be signed in to Claude.",reqErr:"Could not save the request: ",off:d=>`You are offline: showing results saved on ${d}.`,noDb:d=>`Can't connect: showing results saved on ${d}.`,load:"Loading offers…",slow:"Offers are taking long to load",upd:"Updated",fav:"Favourite",unfav:"Remove favourite",pk:"pack",pcs:"pcs",lang:"العربية"}};
+const CA={"Fruits & vegetables":"خضار وفواكه","Fruits":"فواكه","Vegetables":"خضار","Meat, poultry & fish":"لحوم ودواجن وأسماك","Chicken":"دجاج","Meat":"لحوم","Fish & seafood":"أسماك ومأكولات بحرية","Dairy & eggs":"ألبان وبيض","Milk":"حليب","Yogurt & laban":"زبادي ولبن","Cheese":"أجبان","Eggs":"بيض","Butter & cream":"زبدة وقشطة","Bakery":"مخبوزات","Bread":"خبز","Cakes & pastries":"كيك ومعجنات","Rice, flour & pasta":"أرز ودقيق ومعكرونة","Rice":"أرز","Flour":"دقيق","Pasta & noodles":"معكرونة ونودلز","Cooking essentials":"أساسيات الطبخ","Oil & ghee":"زيت وسمن","Sugar & salt":"سكر وملح","Spices":"بهارات","Canned food":"معلبات","Sauces":"صلصات","Beverages":"مشروبات","Water":"مياه","Soft drinks":"مشروبات غازية","Juice":"عصائر","Tea & coffee":"شاي وقهوة","Snacks & sweets":"سناكس وحلويات","Chocolate":"شوكولاتة وحلوى","Chips":"شيبس","Biscuits":"بسكويت","Household":"منزلية","Tissue & paper":"مناديل وورق","Laundry":"غسيل","Dishwashing":"غسيل صحون","Cleaning":"تنظيف","Personal care":"عناية شخصية","Skin care":"عناية بالبشرة","Hair care":"عناية بالشعر","Oral care":"عناية بالفم","Baby":"أطفال","Diapers":"حفاضات","Baby food":"طعام أطفال"};
+const PA={"United Arab Emirates":"الإمارات","Saudi Arabia":"السعودية","Qatar":"قطر","Kuwait":"الكويت","Oman":"عُمان","Bahrain":"البحرين","Egypt":"مصر","Sharjah":"الشارقة","Dubai":"دبي","Abu Dhabi":"أبوظبي","Ajman":"عجمان","Umm Al Quwain":"أم القيوين","Ras Al Khaimah":"رأس الخيمة","Fujairah":"الفجيرة","Al Ain":"العين","Riyadh":"الرياض","Jeddah":"جدة","Dammam":"الدمام","Makkah":"مكة","Madinah":"المدينة","Doha":"الدوحة","Kuwait City":"مدينة الكويت","Muscat":"مسقط","Manama":"المنامة","Cairo":"القاهرة","Alexandria":"الإسكندرية","Giza":"الجيزة"};
+const PLACES={"United Arab Emirates":["Sharjah","Ajman"],"Saudi Arabia":["Riyadh","Jeddah","Dammam","Makkah","Madinah"],"Qatar":["Doha"],"Kuwait":["Kuwait City"],"Oman":["Muscat"],"Bahrain":["Manama"],"Egypt":["Cairo","Alexandria","Giza"]};
+const SECTORS={
+"Supermarkets":{"Fruits & vegetables":["Fruits","Vegetables"],"Meat, poultry & fish":["Chicken","Meat","Fish & seafood"],"Dairy & eggs":["Milk","Yogurt & laban","Cheese","Eggs","Butter & cream"],"Bakery":["Bread","Cakes & pastries"],"Rice, flour & pasta":["Rice","Flour","Pasta & noodles"],"Cooking essentials":["Oil & ghee","Sugar & salt","Spices","Canned food","Sauces"],"Beverages":["Water","Soft drinks","Juice","Tea & coffee"],"Snacks & sweets":["Chocolate","Chips","Biscuits"],"Household":["Tissue & paper","Laundry","Dishwashing","Cleaning"],"Personal care":["Skin care","Hair care","Oral care","Perfumes"],"Baby":["Diapers","Baby food"]},
+"Restaurants":{"Fast food":["Burgers","Shawarma & sandwiches","Pizza","Fried chicken"],"Main meals":["Biryani & rice","Grills & BBQ","Seafood dishes","Curries"],"Breakfast & bakery":["Breakfast","Manakish & pastries"],"Buffets & family deals":["Buffet","Family meals"],"Drinks & desserts":["Juice & tea","Desserts"]},
+"Gold & jewellery":{"Gold":["24K bars & coins","22K","21K","18K"],"Diamonds":["Rings","Necklaces & sets"],"Silver":["Silver jewellery"],"Watches":["Watches"]},
+"Mobiles":{"Phones":["iPhone","Samsung","Other Android","Used & refurbished"],"Phone accessories":["Chargers & cables","Earbuds & headphones","Cases & screen guards","Power banks"],"Tablets & smartwatches":["Tablets","Smartwatches"]},
+"Electronics":{"Computers":["Laptops","Desktops","Printers"],"TV & audio":["TVs","Speakers & sound bars"],"Gaming":["Consoles","Games & accessories"],"Cameras":["Cameras"]},
+"Home appliances":{"Kitchen appliances":["Fridges","Cookers & ovens","Microwaves","Small kitchen appliances"],"Cleaning & laundry":["Washing machines","Vacuum cleaners","Irons"],"Cooling & heating":["Air conditioners","Fans","Heaters"],"Water appliances":["Water dispensers & filters"]},
+"Clothing & shoes":{"Men":["Men's clothes","Men's shoes"],"Women":["Women's clothes","Abayas","Women's shoes","Bags"],"Kids":["Kids' clothes","Kids' shoes"],"Sportswear":["Sportswear"],"Luggage":["Trolley bags"]},
+"Wholesale":{"Food wholesale":["Rice & grains (bulk)","Oil (bulk)","Sugar & flour (bulk)","Drinks (bulk)"],"Non-food wholesale":["Cleaning (bulk)","Packaging","Household (bulk)"]},
+"Home supplies":{"Kitchen & dining":["Cookware","Crockery & glassware","Food storage"],"Furniture":["Living room","Bedroom","Office furniture"],"Bedding & bath":["Blankets & bedding","Towels"],"Decor":["Decor & lighting","Plants"],"Tools & DIY":["Tools","Electrical & plumbing"],"Outdoor & camping":["Camping & BBQ"]},
+"School & stationery":{"School supplies":["School bags","Notebooks & paper","Pens & pencils","Geometry & art"],"Uniforms":["School uniforms","School shoes"],"Books":["Books"],"Office supplies":["Office supplies"]}};
+const CATS=Object.assign({},...Object.values(SECTORS));
+Object.assign(CA,{"Supermarkets":"سوبر ماركت","Restaurants":"مطاعم","Gold & jewellery":"ذهب ومجوهرات","Mobiles":"موبايلات","Electronics":"إلكترونيات","Home appliances":"أجهزة كهربائية","Clothing & shoes":"ملابس وأحذية","Wholesale":"تجارة الجملة","Home supplies":"لوازم المنزل","School & stationery":"لوازم الدراسة والقرطاسية","Perfumes":"عطور",
+"Fast food":"وجبات سريعة","Burgers":"برجر","Shawarma & sandwiches":"شاورما وساندويتشات","Pizza":"بيتزا","Fried chicken":"دجاج مقلي","Main meals":"وجبات رئيسية","Biryani & rice":"برياني وأرز","Grills & BBQ":"مشويات","Seafood dishes":"أطباق بحرية","Curries":"كاري","Breakfast & bakery":"فطور ومخبوزات","Breakfast":"فطور","Manakish & pastries":"مناقيش وفطائر","Buffets & family deals":"بوفيه ووجبات عائلية","Buffet":"بوفيه","Family meals":"وجبات عائلية","Drinks & desserts":"مشروبات وحلويات","Juice & tea":"عصائر وشاي","Desserts":"حلويات",
+"Gold":"ذهب","24K bars & coins":"سبائك وعملات 24 قيراط","22K":"22 قيراط","21K":"21 قيراط","18K":"18 قيراط","Diamonds":"ألماس","Rings":"خواتم","Necklaces & sets":"قلائد وأطقم","Silver":"فضة","Silver jewellery":"مجوهرات فضة","Watches":"ساعات",
+"Phones":"هواتف","iPhone":"آيفون","Samsung":"سامسونج","Other Android":"أندرويد أخرى","Used & refurbished":"مستعمل ومجدد","Phone accessories":"إكسسوارات الهاتف","Chargers & cables":"شواحن وكوابل","Earbuds & headphones":"سماعات","Cases & screen guards":"أغطية وحماية شاشة","Power banks":"باور بانك","Tablets & smartwatches":"تابلت وساعات ذكية","Tablets":"تابلت","Smartwatches":"ساعات ذكية",
+"Computers":"كمبيوتر","Laptops":"لابتوب","Desktops":"كمبيوتر مكتبي","Printers":"طابعات","TV & audio":"تلفزيون وصوتيات","TVs":"تلفزيونات","Speakers & sound bars":"سماعات ومكبرات صوت","Gaming":"ألعاب فيديو","Consoles":"أجهزة ألعاب","Games & accessories":"ألعاب وإكسسوارات","Cameras":"كاميرات",
+"Kitchen appliances":"أجهزة المطبخ","Fridges":"ثلاجات","Cookers & ovens":"طباخات وأفران","Microwaves":"مايكروويف","Small kitchen appliances":"أجهزة مطبخ صغيرة","Cleaning & laundry":"تنظيف وغسيل","Washing machines":"غسالات","Vacuum cleaners":"مكانس كهربائية","Irons":"مكاوي","Cooling & heating":"تبريد وتدفئة","Air conditioners":"مكيفات","Fans":"مراوح","Heaters":"دفايات","Water appliances":"أجهزة المياه","Water dispensers & filters":"برادات وفلاتر مياه",
+"Men":"رجالي","Men's clothes":"ملابس رجالية","Men's shoes":"أحذية رجالية","Women":"نسائي","Women's clothes":"ملابس نسائية","Abayas":"عبايات","Women's shoes":"أحذية نسائية","Bags":"حقائب","Kids":"أطفال","Kids' clothes":"ملابس أطفال","Kids' shoes":"أحذية أطفال","Sportswear":"ملابس رياضية","Luggage":"حقائب سفر","Trolley bags":"حقائب ترولي",
+"Food wholesale":"جملة غذائية","Rice & grains (bulk)":"أرز وحبوب (جملة)","Oil (bulk)":"زيوت (جملة)","Sugar & flour (bulk)":"سكر ودقيق (جملة)","Drinks (bulk)":"مشروبات (جملة)","Non-food wholesale":"جملة غير غذائية","Cleaning (bulk)":"منظفات (جملة)","Packaging":"تغليف","Household (bulk)":"منزلية (جملة)",
+"Kitchen & dining":"المطبخ والسفرة","Cookware":"أواني طبخ","Crockery & glassware":"صحون وزجاجيات","Food storage":"حفظ الطعام","Furniture":"أثاث","Living room":"غرفة المعيشة","Bedroom":"غرفة النوم","Office furniture":"أثاث مكتبي","Bedding & bath":"مفروشات وحمام","Blankets & bedding":"بطانيات ومفارش","Towels":"مناشف","Decor":"ديكور","Decor & lighting":"ديكور وإضاءة","Plants":"نباتات","Tools & DIY":"عدد وأدوات","Tools":"عدد","Electrical & plumbing":"كهرباء وسباكة","Outdoor & camping":"رحلات وتخييم","Camping & BBQ":"تخييم وشواء",
+"School supplies":"لوازم مدرسية","School bags":"حقائب مدرسية","Notebooks & paper":"دفاتر وورق","Pens & pencils":"أقلام","Geometry & art":"أدوات هندسة ورسم","Uniforms":"زي مدرسي","School uniforms":"زي مدرسي","School shoes":"أحذية مدرسية","Books":"كتب","Office supplies":"أدوات مكتبية"});
+const secOf=o=>o.sector||"Supermarkets";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const addDays=(s,n)=>{const [y,m,d]=s.split("-").map(Number);return ymd(new Date(y,m-1,d+n))};
+const dayDiff=(a,b)=>{const p=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};return Math.round((p(b)-p(a))/864e5)};
+let lang=LS.get("of-lang","ar");
+const t=k=>T[lang][k];
+const tr=s=>lang==="ar"?(CA[s]||PA[s]||s):s;
+const opt=(a,all)=>(all?`<option value="">${esc(all)}</option>`:"")+a.map(x=>`<option value="${esc(x)}">${esc(tr(x))}</option>`).join("");
+let offers=LS.get("of-cache",{offers:[]}).offers||[];
+let stores=LS.get("of-cache",{}).stores||{};
+let cachedAt=LS.get("of-cache",{}).at||"";
+let favS=LS.get("of-favS",[]),favP=LS.get("of-favP",[]);
+let db=null,uid=null,live=false;
+const saved=LS.get("of-f",{});
+
+function fillStatic(){
+document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+$("lang").textContent=t("lang");
+const c=$("country").value||saved.country||"United Arab Emirates",ci=$("city").value||saved.city||"Sharjah",ca=$("cat").value||saved.cat||"",su=$("sub").value||saved.sub||"",pe=$("per").value||saved.per||"auto";
+$("country").innerHTML=opt(Object.keys(PLACES));$("country").value=c;setCity();$("city").value=ci;
+const se=$("sector").value||saved.sector||"",ki=$("kind").value||saved.kind||"all";
+$("sector").innerHTML=opt(Object.keys(SECTORS),t("allSec"));$("sector").value=se;
+$("kind").innerHTML=[["all","kAll"],["offer","kOffer"],["regular","kReg"]].map(([v,k])=>`<option value="${v}">${esc(t(k))}</option>`).join("");$("kind").value=ki;
+setCat();$("cat").value=ca;setSub();$("sub").value=su;
+$("per").innerHTML=["auto","kg","gram","L","piece","box"].map(x=>`<option value="${x}">${esc(t(x))}</option>`).join("");$("per").value=pe;
+}
+const setCat=()=>{const s=$("sector").value;$("cat").innerHTML=opt(Object.keys(s?SECTORS[s]:CATS),t("allT"))};
+const setCity=()=>{$("city").innerHTML=opt(PLACES[$("country").value]||[])};
+const setSub=()=>{const c=$("cat").value;$("sub").innerHTML=opt(c?CATS[c]:[],t("allS"));$("sub").disabled=!c};
+
+$("date").value=ymd(new Date());
+fillStatic();
+$("q").value=saved.q||"";$("store").value=saved.store||"";$("top").value=saved.top||"2";$("favOnly").checked=!!saved.favOnly;
+$("country").addEventListener("change",()=>{setCity();render()});
+$("sector").addEventListener("change",()=>{setCat();setSub();render()});
+$("cat").addEventListener("change",()=>{setSub();render()});
+["city","sub","date","per","top","favOnly","showOld","kind"].forEach(id=>$(id).addEventListener("change",render));
+$("f").addEventListener("submit",e=>{e.preventDefault();render()});
+$("lang").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";LS.set("of-lang",lang);fillStatic();render()});
+
+const crit=()=>({date:$("date").value,country:$("country").value,city:$("city").value,sector:$("sector").value,kind:$("kind").value,cat:$("cat").value,sub:$("sub").value,q:$("q").value.trim(),store:$("store").value.trim(),per:$("per").value,top:+$("top").value,favOnly:$("favOnly").checked,showOld:$("showOld").checked});
+const isReg=o=>o.kind==="regular";
+const endOf=o=>o.validTo||(o.posted?addDays(o.posted,isReg(o)?90:7):"");
+const startOf=o=>o.validFrom||o.posted||"";
+const isActive=(o,d)=>{const s=startOf(o),e=endOf(o);return(!s||s<=d)&&(!e||d<=e)};
+const slug=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const storeOf=o=>stores[o.storeId||slug(o.store)]||{name:o.store,area:o.area};
+const sname=o=>storeOf(o).name||o.store||"";
+// unit prices: kg, L, piece, box
+function units(o){
+const u=(o.unit||"pc").toLowerCase(),q=+o.qty||1,p=+o.price,r={};
+if(u==="kg")r.kg=p/q;if(u==="g")r.kg=p/(q/1000);
+if(u==="l")r.L=p/q;if(u==="ml")r.L=p/(q/1000);
+if(o.pcs)r.piece=p/o.pcs;else if(u==="pc")r.piece=p/q;
+if(u==="pack"||u==="box"||o.box)r.box=p/(u==="pack"||u==="box"?q:1);
+if(secOf(o)==="Gold & jewellery"&&(u==="g"||u==="kg")){r.gram=p/(u==="g"?q:q*1000);delete r.kg}
+return r;
+}
+const natural=o=>{const r=units(o);return["gram","kg","L","piece","box"].find(k=>r[k]!=null)};
+function save(c){LS.set("of-f",{country:c.country,city:c.city,sector:c.sector,kind:c.kind,cat:c.cat,sub:c.sub,q:c.q,store:c.store,per:c.per,top:String(c.top),favOnly:c.favOnly})}
+
+function render(){
+const c=crit();save(c);
+const words=c.q.toLowerCase().split(/\s+/).filter(Boolean),sw=c.store.toLowerCase();
+const pool=offers.filter(o=>o.country===c.country&&o.city===c.city);
+$("qs").innerHTML=[...new Set(pool.map(o=>o.item||o.product))].sort().map(x=>`<option value="${esc(x)}">`).join("");
+$("stores").innerHTML=[...new Set(pool.map(sname))].sort().map(x=>`<option value="${esc(x)}">`).join("");
+renderFavP();
+const hit=pool.filter(o=>(!c.sector||secOf(o)===c.sector)&&(c.kind==="all"||(c.kind==="regular")===isReg(o))&&(!c.cat||o.category===c.cat)&&(!c.sub||o.subcategory===c.sub)&&(c.showOld||isActive(o,c.date))&&startOf(o)<=c.date
+ &&words.every(w=>[o.item,o.product,o.brand,o.desc,o.subcategory].join(" ").toLowerCase().includes(w))
+ &&(!sw||[sname(o),storeOf(o).tiktok,o.url].join(" ").toLowerCase().includes(sw))
+ &&(!c.favOnly||favS.includes(sname(o))));
+const g={};
+for(const o of hit){const k=c.per==="auto"?natural(o):c.per;const v=units(o)[k];if(v==null)continue;const key=(o.item||o.product).toLowerCase()+"|"+k;(g[key]||(g[key]={name:o.item||o.product,k,sub:o.subcategory,rows:[]})).rows.push({o,v})}
+const groups=Object.values(g).sort((a,b)=>a.name.localeCompare(b.name));
+$("title").textContent=groups.length?`${t("found")(groups.length)} ${t("inC")} ${tr(c.city)}`:`${t("none")} ${t("inC")} ${tr(c.city)}`;
+$("list").innerHTML=groups.map(gr=>{
+const best=gr.rows.sort((a,b)=>a.v-b.v).filter((x,i,a)=>a.findIndex(y=>sname(y.o)===sname(x.o))===i).slice(0,c.top);
+return `<section class="grp"><h3>${esc(gr.name)}</h3><div class="meta">${esc(tr(gr.sub||""))} · ${esc(t("perU"))} ${esc(t(gr.k))} · ${esc(t("seen")(gr.rows.length))}</div>${best.map((x,i)=>row(x.o,i,gr.k,c.date)).join("")}</section>`}).join("");
+$("empty").style.display=groups.length?"none":"block";
+$("emptyTxt").textContent=offers.length?t("emptyNo"):t("emptyAll");
+$("msg").textContent="";
+}
+function row(o,i,k,d){
+const s=storeOf(o),u=units(o),cur=o.currency||"AED";
+const ups=["gram","kg","L","piece","box"].filter(x=>u[x]!=null).map(x=>`<span class="up${x===k?" main":""}">${cur} ${u[x].toFixed(2)} / ${esc(t(x))}</span>`).join("");
+const e=endOf(o);let vc="ok",vt="";
+if(isReg(o)){const p=o.posted||o.validFrom||"";const n=p?dayDiff(p,d):0;vc=n>90?"old":"ok";vt=`${t("regTag")} · ${t("seenOn")} ${p}${n>90?" · "+t("regOld"):""}`}
+else{if(e){const n=dayDiff(d,e);vc=n<0?"old":n===0?"soon":n<=2?"soon":"ok";vt=`${t("offTag")} · ${t("until")} ${e} · ${n<0?t("exp"):n===0?t("today"):t("days")(n)}${o.validTo?"":" "+t("assumed")}`}
+if(o.posted)vt+=(vt?" · ":"")+`${t("post")} ${o.posted}`}
+const http=x=>/^https:\/\//.test(x||"")?x:"";
+const maps=http(s.maps)||("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent([s.name||o.store,s.area||o.area,o.city].filter(Boolean).join(" ")));
+const tel=(s.phone||[]).map(p=>`<span class="tag">${esc(t("call"))}: <span dir="ltr">${esc(p)}</span></span>`).join("");
+const size=o.qty?`${o.qty} ${o.unit}${o.pcs?` · ${o.pcs} ${t("pcs")}`:""}`:"";
+const fav=favS.includes(sname(o));
+return `<div class="row r${i+1}"><div class="rk">${i+1}</div><div><div class="st">${esc(sname(o))}<button type="button" class="star${fav?" on":""}" data-fav="${esc(sname(o))}" aria-label="${esc(fav?t("unfav"):t("fav"))}" title="${esc(fav?t("unfav"):t("fav"))}">${fav?"★":"☆"}</button></div><div class="sub">${esc(o.product)}${size?" · "+esc(size):""}${s.area||o.area?" · "+esc(s.area||o.area):""}</div>${o.desc?`<div class="desc">${esc(o.desc)}</div>`:""}${o.origin?`<div class="sub">${esc(t("origin"))}: ${esc(o.origin)}</div>`:""}</div><div class="pr"><b>${esc(cur)} ${(+o.price).toFixed(2)}</b></div>
+<div class="ups">${ups}</div>${vt?`<div class="val ${vc}">${esc(vt)}</div>`:""}
+<div class="lk">${http(o.url)?`<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(t("watch"))} ${esc(o.platform||"video")}</a>`:""}<a class="alt" href="${esc(maps)}" target="_blank" rel="noopener">${esc(t("map"))}</a>${http(s.website)?`<a class="alt" href="${esc(s.website)}" target="_blank" rel="noopener">${esc(t("site"))}</a>`:""}${http(s.social)?`<a class="alt" href="${esc(s.social)}" target="_blank" rel="noopener">${esc(t("page"))}</a>`:""}${s.hours?`<span class="tag">${esc(s.hours)}</span>`:""}${tel}${o.note?`<span class="tag">${esc(o.note)}</span>`:""}</div></div>`;
+}
+function renderFavP(){
+const q=$("q").value.trim();
+$("favP").innerHTML=`<b>${esc(t("favP"))}</b>`+favP.map(p=>`<button type="button" class="chip${p.toLowerCase()===q.toLowerCase()?" on":""}" data-p="${esc(p)}">${esc(p)} ✕</button>`).join("")+(q&&!favP.some(p=>p.toLowerCase()===q.toLowerCase())?`<button type="button" class="chip" id="addP">${esc(t("addFav"))}</button>`:"");
+}
+document.addEventListener("click",e=>{
+const st=e.target.closest("[data-fav]");if(st){const n=st.dataset.fav;favS=favS.includes(n)?favS.filter(x=>x!==n):[...favS,n];storeFavs();render();return}
+const ch=e.target.closest("[data-p]");if(ch){const p=ch.dataset.p;if(e.target===ch&&$("q").value.trim().toLowerCase()===p.toLowerCase()){favP=favP.filter(x=>x!==p);storeFavs()}else $("q").value=p;render();return}
+if(e.target.id==="addP"){favP=[...favP,$("q").value.trim()];storeFavs();render()}
+});
+function storeFavs(){LS.set("of-favS",favS);LS.set("of-favP",favP)}
+async function load(manual){
+try{const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(r.status);const j=await r.json();
+offers=j.offers||[];stores=j.stores||{};live=true;db=true;cache();netNote();render();if(manual)$("msg").textContent=t("refOk")}
+catch(e){db=false;netNote();if(manual)$("msg").textContent=t("refErr");if(!offers.length)$("title").textContent=t("slow")}}
+$("req").addEventListener("click",async()=>{$("req").disabled=true;await load(true);$("req").disabled=false});
+function netNote(){const n=$("net");const d=cachedAt?cachedAt.slice(0,16).replace("T"," "):"";if(!navigator.onLine&&offers.length){n.textContent=t("off")(d);n.style.display="block"}else if(!live&&offers.length&&db===false){n.textContent=t("noDb")(d);n.style.display="block"}else n.style.display="none"}
+addEventListener("online",netNote);addEventListener("offline",netNote);
+function cache(){cachedAt=new Date().toISOString();LS.set("of-cache",{at:cachedAt,offers,stores});const last=offers.map(o=>o.captured||"").sort().pop();$("upd").textContent=last?`${t("upd")} ${last}`:""}
+$("title").textContent=offers.length?"":t("load");
+if(offers.length)render();netNote();
+load(false);
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
